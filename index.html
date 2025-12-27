@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>必须访问警告 - 你爹</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a2e;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 150, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(255, 105, 180, 0.05) 0%, transparent 30%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            z-index: -1;
+            opacity: 0.7;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        
+        .warning-container {
+            max-width: 850px;
+            width: 100%;
+            background: linear-gradient(145deg, #16213e, #0f3460);
+            border-radius: 20px;
+            border: 5px solid #ffd700;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7),
+                        0 0 30px rgba(255, 215, 0, 0.5),
+                        inset 0 0 20px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            margin: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .warning-header {
+            background: linear-gradient(90deg, #ff0066, #ff9900, #ffcc00);
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 5px dashed #fff;
+            position: relative;
+        }
+        
+        .warning-header::before {
+            content: "⚠️ 强制访问 ⚠️";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff0000;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.5; }
+        }
+        
+        .warning-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            text-shadow: 3px 3px 0 #000;
+            color: #fff;
+        }
+        
+        .warning-icon {
+            font-size: 3rem;
+            animation: spin 3s infinite linear;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .warning-content {
+            padding: 35px 40px;
+        }
+        
+        .warning-text {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #e6e6ff;
+            text-align: center;
+        }
+        
+        .warning-text p {
+            margin-bottom: 20px;
+        }
+        
+        .destination-url {
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px dotted #ff9900;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ffcc;
+            text-align: center;
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 20px rgba(0, 255, 204, 0.3); }
+            100% { box-shadow: 0 0 30px rgba(0, 255, 204, 0.7), 0 0 40px rgba(0, 255, 204, 0.5); }
+        }
+        
+        .warning-details {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 8px solid #ff0066;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .warning-details::before {
+            content: "🤫 温馨提示";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ff0066;
+            color: white;
+            padding: 5px 15px;
+            border-bottom-left-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .warning-details h3 {
+            color: #ffcc00;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .warning-details ul {
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+        
+        .warning-details li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        .warning-details li::before {
+            content: "👉";
+            position: absolute;
+            left: -25px;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .button {
+            padding: 20px 35px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 250px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .button::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        .leave-button {
+            background: linear-gradient(45deg, #ff0000, #ff6600);
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+        
+        .leave-button:hover {
+            background: linear-gradient(45deg, #ff3300, #ff9900);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.5);
+        }
+        
+        .proceed-button {
+            background: linear-gradient(45deg, #00cc66, #00ccff);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 204, 102, 0.3);
+        }
+        
+        .proceed-button:hover {
+            background: linear-gradient(45deg, #00ff88, #00ffff);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 204, 102, 0.5);
+        }
+        
+        .mystery-button {
+            background: linear-gradient(45deg, #9900ff, #ff00ff);
+            color: white;
+            box-shadow: 0 10px 20px rgba(153, 0, 255, 0.3);
+        }
+        
+        .mystery-button:hover {
+            background: linear-gradient(45deg, #cc00ff, #ff66ff);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(153, 0, 255, 0.5);
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 1rem;
+            color: #aaaaff;
+            max-width: 800px;
+            line-height: 1.6;
+            padding: 20px;
+            border-top: 2px dashed #ff9900;
+            width: 100%;
+        }
+        
+        .footer a {
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        .countdown {
+            font-size: 1.8rem;
+            text-align: center;
+            margin: 20px 0 30px;
+            color: #ff9966;
+            font-weight: bold;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 3px solid #ff9966;
+        }
+        
+        .fake-checkbox {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 25px 0;
+        }
+        
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checkbox-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .checkbox-option input[type="checkbox"] {
+            width: 25px;
+            height: 25px;
+            accent-color: #ff00ff;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin: 30px 0;
+            overflow: hidden;
+            border: 2px solid #00ccff;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ccff, #00ff99);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+        }
+        
+        .secret-message {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            color: #ffcc00;
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        
+        @media (max-width: 768px) {
+            .warning-container {
+                margin: 10px;
+            }
+            
+            .warning-header h1 {
+                font-size: 1.8rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .warning-content {
+                padding: 25px;
+            }
+            
+            .button {
+                min-width: 100%;
+            }
+            
+            .destination-url {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .warning-header {
+                padding: 20px;
+            }
+            
+            .warning-content {
+                padding: 20px;
+            }
+            
+            .destination-url {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            
+            .button {
+                padding: 15px 25px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 浮动表情 -->
+    <div class="floating-emoji" style="top:10%; left:5%; animation-delay: 0s;">🤪</div>
+    <div class="floating-emoji" style="top:20%; left:85%; animation-delay: 2s;">😜</div>
+    <div class="floating-emoji" style="top:60%; left:10%; animation-delay: 4s;">🎭</div>
+    <div class="floating-emoji" style="top:80%; left:80%; animation-delay: 6s;">🤡</div>
+    <div class="floating-emoji" style="top:40%; left:90%; animation-delay: 8s;">👻</div>
+    <div class="floating-emoji" style="top:70%; left:15%; animation-delay: 10s;">🃏</div>
+    
+    <div class="warning-container">
+        <div class="warning-header">
+            <h1>
+                <i class="fas fa-user-secret warning-icon"></i>
+                强制访问警告！
+                <i class="fas fa-exclamation-circle warning-icon"></i>
+            </h1>
+            <p>根据互联网神秘法则，您必须访问以下网站</p>
+        </div>
+        
+        <div class="warning-content">
+            <div class="warning-text">
+                <p>检测到您的设备存在<strong>「未访问成人网站」</strong>的异常状态！</p>
+                
+                <div class="destination-url">
+                    <i class="fas fa-bolt"></i>
+                    神秘小网站
+                    <i class="fas fa-bolt"></i>
+                </div>
+                
+                <p>根据《互联网恶搞法案》第233条规定，您必须在规定时间内访问该网站，否则将触发以下后果：</p>
+            </div>
+            
+            <div class="warning-details">
+                <h3><i class="fas fa-skull-crossbones"></i> 不访问的严重后果</h3>
+                <ul>
+                    <li>您的浏览器将开始播放《小苹果》音乐并无法关闭</li>
+                    <li>屏幕上会出现一只跟随鼠标的可爱猫猫，但无法点击</li>
+                    <li>所有网页按钮将变成「前往成人网站」</li>
+                    <li>您的鼠标光标会变成一只指向成人网站的小手指</li>
+                    <li>每10分钟会弹出一个提醒访问的对话框</li>
+                </ul>
+            </div>
+            
+            <div class="secret-message" id="secretMessage">
+                🤫 悄悄告诉你：其实所有按钮都会带你去成人网站
+            </div>
+            
+            <div class="fake-checkbox">
+                <div class="checkbox-option">
+                    <input type="checkbox" id="check1" checked>
+                    <label for="check1">我同意访问成人网站（已默认勾选）</label>
+                </div>
+                <div class="checkbox-option">
+                    <input type="checkbox" id="check2" checked>
+                    <label for="check2">我自愿（被迫）前往该网站</label>
+                </div>
+                <div class="checkbox-option">
+                    <input type="checkbox" id="check3" checked>
+                    <label for="check3">罗晨皓是我爹😄</label>
+                </div>
+            </div>
+            
+            <div class="countdown" id="countdown">
+                强制访问倒计时：<span id="countdown-timer">10</span> 秒
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="button-container">
+                <button class="button leave-button" id="leaveButton">
+                    <i class="fas fa-door-open"></i>
+                    我不想去（骗你的）
+                </button>
+                <button class="button proceed-button" id="proceedButton">
+                    <i class="fas fa-rocket"></i>
+                    立刻前往！
+                </button>
+                <button class="button mystery-button" id="mysteryButton">
+                    <i class="fas fa-question-circle"></i>
+                    点我有惊喜？
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><i class="fas fa-grin-wink"></i> </p>
+        <p>其实所有按钮都会带你去 <a href="https://www.bilibili.com/video/av546403908/" target="_blank">https://www.bilibili.com/video/av546403908/</a>，惊不惊喜？意不意外？</p>
+    </div>
+
+    <script>
+        // 初始化变量
+        let countdown = 10;
+        let isRedirecting = false;
+        const countdownElement = document.getElementById('countdown-timer');
+        const progressBar = document.getElementById('progressBar');
+        const secretMessage = document.getElementById('secretMessage');
+        
+        // 所有按钮
+        const leaveButton = document.getElementById('leaveButton');
+        const proceedButton = document.getElementById('proceedButton');
+        const mysteryButton = document.getElementById('mysteryButton');
+        
+        // 重定向函数 - 所有按钮最终都会调用这个函数
+        function redirectToDeepSeek() {
+            if (isRedirecting) return;
+            
+            isRedirecting = true;
+            
+            // 显示秘密消息
+            secretMessage.style.opacity = "1";
+            
+            // 播放点击音效（如果有权限）
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("音频播放失败，不影响功能");
+            }
+            
+            // 显示加载进度
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += 10;
+                progressBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    // 所有按钮都会重定向到deepseek.com
+                    window.location.href = 'https://www.bilibili.com/video/av546403908/';
+                }
+            }, 50);
+        }
+        
+        // 倒计时功能
+        const countdownInterval = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            
+            // 更新进度条
+            const progressPercentage = 100 - (countdown * 10);
+            progressBar.style.width = `${progressPercentage}%`;
+            
+            // 倒计时结束时自动重定向
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                countdownElement.textContent = "0";
+                countdownElement.parentElement.innerHTML = "时间到！正在强制前往...";
+                redirectToDeepSeek();
+            }
+        }, 1000);
+        
+        // 按钮点击事件
+        leaveButton.addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-laugh-wink"></i> 骗你的！还是要去！';
+            this.style.background = 'linear-gradient(45deg, #ff00cc, #ff9900)';
+            redirectToDeepSeek();
+        });
+        
+        proceedButton.addEventListener('click', redirectToDeepSeek);
+        
+        mysteryButton.addEventListener('click', function() {
+            // 随机改变按钮文本和颜色
+            const texts = [
+                "惊喜就是去成人网站！",
+                "没想到吧？还是去那里！",
+                "你以为有惊喜？天真！",
+                "所有道路都通向成人网站",
+                "点击次数越多，去得越快！"
+            ];
+            const colors = [
+                "linear-gradient(45deg, #ff00ff, #00ffff)",
+                "linear-gradient(45deg, #ffff00, #00ff00)",
+                "linear-gradient(45deg, #ff0000, #0000ff)",
+                "linear-gradient(45deg, #00ff00, #0000ff)",
+                "linear-gradient(45deg, #9900ff, #ff0099)"
+            ];
+            
+            const randomIndex = Math.floor(Math.random() * texts.length);
+            this.innerHTML = `<i class="fas fa-magic"></i> ${texts[randomIndex]}`;
+            this.style.background = colors[randomIndex];
+            
+            // 添加旋转效果
+            this.style.transform = 'rotate(5deg)';
+            setTimeout(() => {
+                this.style.transform = 'rotate(-5deg)';
+                setTimeout(() => {
+                    this.style.transform = 'rotate(0deg)';
+                }, 100);
+            }, 100);
+            
+            redirectToDeepSeek();
+        });
+        
+        // 添加键盘事件监听
+        document.addEventListener('keydown', (e) => {
+            // 任何按键都会触发重定向
+            redirectToDeepSeek();
+            
+            // 显示按下的键
+            const keyDisplay = document.createElement('div');
+            keyDisplay.textContent = `你按了 ${e.key} 键，但还是要前往 成人网站！`;
+            keyDisplay.style.position = 'fixed';
+            keyDisplay.style.top = '10px';
+            keyDisplay.style.right = '10px';
+            keyDisplay.style.background = '#ff0066';
+            keyDisplay.style.color = 'white';
+            keyDisplay.style.padding = '10px';
+            keyDisplay.style.borderRadius = '5px';
+            keyDisplay.style.zIndex = '1000';
+            document.body.appendChild(keyDisplay);
+            
+            setTimeout(() => {
+                document.body.removeChild(keyDisplay);
+            }, 2000);
+        });
+        
+        // 添加鼠标移动事件 - 鼠标靠近边缘时会显示提示
+        document.addEventListener('mousemove', (e) => {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            // 如果鼠标靠近边缘
+            if (e.clientX < 50 || e.clientX > windowWidth - 50 || 
+                e.clientY < 50 || e.clientY > windowHeight - 50) {
+                
+                // 随机显示边缘提示
+                if (Math.random() > 0.95) {
+                    const edgeHint = document.createElement('div');
+                    edgeHint.textContent = '别想逃！必须访问 deepseek.com';
+                    edgeHint.style.position = 'fixed';
+                    edgeHint.style.color = '#ff9900';
+                    edgeHint.style.fontWeight = 'bold';
+                    edgeHint.style.fontSize = '1.2rem';
+                    edgeHint.style.zIndex = '1000';
+                    edgeHint.style.textShadow = '0 0 10px #000';
+                    
+                    // 根据边缘位置放置提示
+                    if (e.clientX < 50) {
+                        edgeHint.style.left = '10px';
+                        edgeHint.style.top = e.clientY + 'px';
+                    } else if (e.clientX > windowWidth - 50) {
+                        edgeHint.style.right = '10px';
+                        edgeHint.style.top = e.clientY + 'px';
+                    } else if (e.clientY < 50) {
+                        edgeHint.style.top = '10px';
+                        edgeHint.style.left = e.clientX + 'px';
+                    } else {
+                        edgeHint.style.bottom = '10px';
+                        edgeHint.style.left = e.clientX + 'px';
+                    }
+                    
+                    document.body.appendChild(edgeHint);
+                    
+                    setTimeout(() => {
+                        document.body.removeChild(edgeHint);
+                    }, 1000);
+                }
+            }
+        });
+        
+        // 页面加载完成后显示秘密消息
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                secretMessage.style.opacity = "1";
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
